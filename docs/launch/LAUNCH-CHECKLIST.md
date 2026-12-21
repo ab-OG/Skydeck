@@ -5,7 +5,7 @@ Updated 2026-12-21 for Skydeck 1.0.0. The kit's checklist is the source; this re
 ## Prepared
 
 - [x] Public README (refreshed with download, model and limitation sections)
-- [x] Draft release notes filled with verified facts (`RELEASE-NOTES-DRAFT.md`)
+- [x] Draft release notes filled with verified facts (`RELEASE-NOTES-1.0.0.md`)
 - [x] Demo recording plan (see the kit's `demo-plan.md`; not recorded yet)
 - [x] Social preview, brand mark and illustrative teaser in `docs/launch/`
 - [x] Announcement copy updated with the repository and release links

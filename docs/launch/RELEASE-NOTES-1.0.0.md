@@ -6,7 +6,7 @@ Native macOS computer-use agent. Swift 6 + SwiftUI, MIT licensed.
 
 - Asset: `Skydeck-1.0.0-macos-arm64.zip` (768 KB)
 - SHA-256: `bfd086f08b85433ca418b039d7d70b1d55a67035a7c986bd80acf63d321d6386`
-- Release link: <https://github.com/ab-OG/Skydeck/releases> (fill in the tag URL when published)
+- Release: <https://github.com/ab-OG/Skydeck/releases/tag/v1.0.0>
 - Requires **macOS 26+ on Apple Silicon**. The optional on-device model needs **macOS 27** with Apple Intelligence available.
 
 ## Highlights
