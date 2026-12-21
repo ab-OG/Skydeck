@@ -48,7 +48,7 @@ Grant these once in **System Settings → Privacy & Security**:
 |---|---|---|---|
 | Screen & System Audio Recording | `Privacy_ScreenCapture` | First screen capture | Seeing your screen |
 | Accessibility | `Privacy_Accessibility` | First AX read / CGEvent | AX map, clicks, typing, hotkeys monitoring |
-| Microphone | `Privacy_Microphone` | First dictation | Push-to-talk |
+| Microphone | `Privacy_Microphone` | First dictation | Voice input |
 | Speech Recognition | `Privacy_SpeechRecognition` | First dictation | On-device transcription |
 
 Skydeck's **Settings → Permissions** tab (and the command bar's “Finish setup”
