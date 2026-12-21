@@ -13,6 +13,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: NSWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // LSUIElement apps have no Dock tile, but Finder, About and alerts
+        // still use the app icon. Set it explicitly from the bundled .icns.
+        if let iconURL = Bundle.main.url(forResource: "Skydeck", withExtension: "icns"),
+           let icon = NSImage(contentsOf: iconURL) {
+            NSApp.applicationIconImage = icon
+        }
+
         // Keep the "key exists" mirror in sync with the credential file. This
         // is a plain file read: no Keychain, no prompts.
         state.settings.reconcileAPIKeyState()

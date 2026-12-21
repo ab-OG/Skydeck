@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <!-- Skydeck app icon. Editable source for Resources/Skydeck.icns and
+       Resources/AppIcon/Skydeck.ico (see scripts/generate_app_icon.py).
+       Navy + cyan from the brand mark; the top facet is filled so the mark
+       still reads at 16 px. The rounded square follows Apple's macOS icon
+       grid: 824 of 1024 px, centered. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#1d4061"/>
+      <stop offset="0.55" stop-color="#122a42"/>
+      <stop offset="1" stop-color="#070f1c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.62">
+      <stop stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a5f8ff"/>
+      <stop offset="0.5" stop-color="#5fd8ff"/>
+      <stop offset="1" stop-color="#2f9ff0"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#bdfcff" stop-opacity="0.96"/>
+      <stop offset="0.5" stop-color="#6fe0ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#3cb4f7" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#020a14" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect x="25" y="25" width="206" height="206" rx="46" fill="url(#bg)"/>
+  <rect x="25" y="25" width="206" height="206" rx="46" fill="url(#glow)"/>
+  <rect x="26.2" y="26.2" width="203.6" height="203.6" rx="44.8" fill="none" stroke="url(#rim)" stroke-width="1.4"/>
+
+  <g filter="url(#shadow)">
+    <path d="M128 58 203 99 128 140 53 99Z" fill="url(#face)"/>
+    <path d="M53 128 128 169 203 128" fill="none" stroke="url(#ink)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M53 158 128 199 203 158" fill="none" stroke="url(#ink)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+    <circle cx="128" cy="99" r="7.5" fill="#eafeff"/>
+  </g>
+</svg>

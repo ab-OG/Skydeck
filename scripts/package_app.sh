@@ -26,6 +26,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Skydeck"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/Resources/Skydeck.entitlements" "$APP/Contents/Resources/Skydeck.entitlements"
+cp "$ROOT/Resources/Skydeck.icns" "$APP/Contents/Resources/Skydeck.icns"
 
 plutil -lint "$APP/Contents/Info.plist" >/dev/null
 

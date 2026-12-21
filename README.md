@@ -30,6 +30,8 @@ The optional Apple on-device model requires macOS 27 or later and system model a
 
 ## Download and install
 
+<p><img src="docs/launch/app-icon.png" width="64" alt="Skydeck app icon"></p>
+
 Grab the app from the [v1.0.0 release](https://github.com/ab-OG/Skydeck/releases/tag/v1.0.0): `Skydeck-1.0.0-macos-arm64.zip`. Unzip it, move `Skydeck.app` to Applications and open it. The build is signed with the project's own certificate and is not notarized, so macOS asks you to confirm the first launch (right-click → Open). See [Install](docs/INSTALL.md) for the checksum check, Gatekeeper steps, permissions and troubleshooting.
 
 ## Build from source
