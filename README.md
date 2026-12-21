@@ -28,7 +28,11 @@ Skydeck is a native macOS computer-use agent built with Swift 6 and SwiftUI. Des
 
 The optional Apple on-device model requires macOS 27 or later and system model availability. Quick commands can work without a model call. Model availability and costs depend on the provider.
 
-## Build and launch
+## Download and install
+
+Grab the latest app from [Releases](https://github.com/ab-OG/Skydeck/releases): `Skydeck-1.0.0-macos-arm64.zip`. Unzip it, move `Skydeck.app` to Applications and open it. The build is signed with the project's own certificate and is not notarized, so macOS asks you to confirm the first launch (right-click → Open). See [Install](docs/INSTALL.md) for the checksum check, Gatekeeper steps, permissions and troubleshooting.
+
+## Build from source
 
 Clone the repository and enter its directory.
 
@@ -59,9 +63,26 @@ Background voice commands follow the wake-word setting. The default is to start 
 
 ## Models and usage
 
-Skydeck supports OpenRouter and custom OpenAI-compatible endpoints. Settings also offer Gemini and Mistral as fallback providers. Configure the providers you want to use and check their model availability and usage limits.
+Skydeck sends each step to a vision model that supports **image input and tool calls**. Text-only models cannot see the screen.
 
-Visual tasks can make several model requests. Provider limits, response times and costs can affect a task. Check the active provider's dashboard for its current allowance.
+| Provider | Key needed | Notes |
+|---|---|---|
+| OpenRouter | yes | Default. Free vision models exist but are often rate-limited or down; the free allowance was 50 requests/day in December 2026 (1,000 with purchased credits), about 20 requests/minute. |
+| Google Gemini | yes | OpenAI-compatible endpoint. Free-tier quotas vary by model and change often. |
+| Mistral | yes | The account needs an API subscription. |
+| Apple on-device | no | macOS 27+ with Apple Intelligence. Free and private, but a small model with a limited context window. |
+| Any OpenAI-compatible | yes | Settings → Model → Custom with your base URL and model ID. |
+
+A visual task makes several model requests, one per step. Speed depends mainly on the model: a few seconds per step with a cloud model, much longer when a free model is throttled. Provider limits, response times and costs can affect a task; check the active provider's dashboard for its current allowance.
+
+## Known limitations
+
+- One display is observed at a time (the display with the frontmost window).
+- Quality depends on the chosen model; small or free models may repeat actions or finish early.
+- Free provider models and quotas can change or be unavailable upstream.
+- The on-device model needs macOS 27 and cannot match a frontier model.
+- The downloadable build is signed locally and not notarized, so macOS warns on first launch.
+- Approval gates protect destructive actions, but the agent acts with your user account's access: read commands before approving.
 
 ## How it works
 

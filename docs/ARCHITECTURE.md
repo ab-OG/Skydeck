@@ -2,8 +2,8 @@
 
 Skydeck is one native process: a SwiftUI menu-bar app with a floating command
 bar, a pull-based ScreenCaptureKit pipeline, an Accessibility/CoreGraphics
-executor and an async OpenRouter client. No helper processes, no server, no
-local model.
+executor, async provider clients with automatic fallback, and an optional
+Apple on-device model. No helper processes, no server, no local model weights.
 
 ## Text flow diagram
 
@@ -17,7 +17,7 @@ local model.
 │   ├── AgentLoop (@Observable state machine)                                │
 │   │      │ builds ChatRequest (system + tools + text/image history)        │
 │   │      ▼                                                                │
-│   │   OpenRouterClient (Sendable struct)                                   │
+│   │   FallbackLLMClient · LocalFoundationModelClient (Sendable)            │
 │   │      │ URLSession.data(for:) ──── network I/O off the main thread ───►  │
 │   │      ▼   https://openrouter.ai/api/v1/chat/completions                 │
 │   │   ChatResponse ─► AgentAction.parse ─► SafetyPolicy ─► approval gate   │
@@ -49,9 +49,9 @@ local model.
    messaging timeout).
 2. The observation becomes a `user` message: text (step, geometry, AX JSON)
    followed by `{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,…"}}`.
-3. `OpenRouterClient.complete` POSTs to the configured endpoint with all tool
-   schemas. `429`s are retried with `Retry-After` / `X-RateLimit-Reset` or
-   jittered exponential backoff.
+3. The provider client POSTs to the configured endpoint with all tool schemas.
+   Short `Retry-After` values are retried with jittered backoff; long ones are
+   surfaced and that provider is cooled down while the next one is tried.
 4. The assistant's `tool_calls` are appended verbatim (including the
    `tool_call_id`s), then executed one at a time.
 5. Each action is parsed (`AgentAction`), classified (`SafetyPolicy`), possibly
@@ -88,7 +88,7 @@ local model.
 |---|---|
 | SwiftUI + AppKit scene graph | tens of MB (measured idle ≈ 100 MB RSS) |
 | Current screenshot | one downscaled JPEG (~5–120 KB) |
-| History | last 6 observation images; older turns are trimmed at user-message boundaries |
+| History | last 6 observation turns; only the newest 3 keep their image (older ones keep text + AX map) |
 | AX map | ≤ 110 elements, strings clipped to 120 chars |
 | Base64 | produced on demand while encoding a request; never stored |
 
@@ -97,9 +97,9 @@ build artifacts.
 
 ## Safety model
 
-- **Kill switch**: double `Esc` within 1 s or > 18 pt physical mouse movement
-  aborts the run; the mouse watcher is suspended while the agent animates the
-  cursor itself.
+- **Takeover**: moving the mouse or typing pauses the run (Resume/Stop in the bar);
+  double `Esc` within 1 s aborts it. The watchers are suspended while the agent
+  animates the cursor or an approval card is waiting.
 - **Approval gate**: destructive-named controls, Return in mail/messaging apps,
   shell commands, secure fields and secret-shaped text pause the loop and show
   an Approve/Deny card.
