@@ -2,36 +2,36 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key>
-	<string>Skydeck</string>
 	<key>CFBundleDisplayName</key>
+	<string>Skydeck</string>
+	<key>CFBundleExecutable</key>
+	<string>Skydeck</string>
+	<key>CFBundleIconFile</key>
 	<string>Skydeck</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.abxox.Skydeck</string>
-	<key>CFBundleExecutable</key>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
 	<string>Skydeck</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleIconFile</key>
-	<string>Skydeck</string>
-	<key>LSMinimumSystemVersion</key>
-	<string>26.0</string>
+	<string>2</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
 	<key>LSUIElement</key>
 	<true/>
-	<key>NSPrincipalClass</key>
-	<string>NSApplication</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Skydeck listens for your voice commands (“open WhatsApp”, “Skydeck, …”) when hands-free mode is on and transcribes your speech on-device.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Skydeck turns your spoken commands into text using Apple's speech recognizer so you can control your Mac hands-free.</string>
 	<key>NSSupportsAutomaticTermination</key>

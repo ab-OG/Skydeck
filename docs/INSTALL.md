@@ -1,10 +1,10 @@
 # Install Skydeck
 
-Skydeck 1.0.0 is a native menu-bar app for **Apple Silicon Macs on macOS 26 or later**. The optional on-device model needs **macOS 27** with Apple Intelligence available.
+Skydeck 1.0.1 is a native menu-bar app for **Apple Silicon Macs on macOS 26 or later**. The optional on-device model needs **macOS 27** with Apple Intelligence available.
 
 ## Option A: download the app
 
-1. Open the [Releases](https://github.com/ab-OG/Skydeck/releases) page and download `Skydeck-1.0.0-macos-arm64.zip`.
+1. Open the [Releases](https://github.com/ab-OG/Skydeck/releases) page and download `Skydeck-1.0.1-macos-arm64.zip`.
 2. Unzip it and move `Skydeck.app` to `/Applications`.
 3. Verify the download (optional but recommended):
 
